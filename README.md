@@ -1,93 +1,56 @@
 # Motor Survey Report Generator
 
-A browser-based toolkit for motor insurance surveyors and loss assessors. It helps prepare structured survey reports, repair assessments, spot survey reports, vehicle valuation reports and fee bills from a single HTML application.
+A single-page browser toolkit for motor insurance surveyors and loss assessors.
 
-> **Project status:** Early-stage open-source release. Review calculations, policy wording, document handling and generated reports before using them in professional work. This software does not replace a licensed surveyor's judgement or insurer requirements.
+**Current public edition: V40 (December 2026).** This is an early-stage community project, not certified insurance assessment software. Always review calculations, policy wording and final documents before professional use.
+
+## Download and run
+
+- [Download V40 as a ZIP](motor-survey-report-generator.zip?raw=true), extract it, and open `index.html` in a current desktop browser.
+- Alternatively, download [index.html](index.html?raw=true) or clone this repository.
+- For local development, run `python -m http.server 8000` in the repository directory and open http://localhost:8000.
+
+No package installation or application backend is required. Some browser features, particularly directory access, depend on browser support and security context. Chromium-based desktop browsers are recommended.
 
 ## Features
 
-- **Motor survey reports:** policy, insured, vehicle, driver, accident, police record, certification and document-verification details.
-- **Repair assessment:** labour and spare-parts line items, depreciation, GST calculations, summaries and payment details.
-- **Spot survey reports:** a separate spot-survey workflow, including damage notes and saved report history.
-- **Vehicle valuation reports:** a dedicated valuation workflow and printable output.
-- **Fee bills:** prepare, save and print survey fee bills.
-- **AI-assisted document extraction:** send uploaded RC, driving licence, policy, permit, fitness, estimate and bill documents to the Anthropic Messages API for OCR-assisted field and line-item extraction.
-- **Print/PDF output:** browser print layouts designed for A4 output. Choose “Save as PDF” in the browser's print dialog.
-- **Local history and backups:** saved reports and bills are kept in the current browser's local storage; export/import backup files to move data between browsers or devices.
-- **Configurable letterhead:** set the surveyor/business name, designation, department, licence details, address and contact information in the Letterhead Settings panel.
+- Motor survey, spot survey and vehicle valuation reports.
+- Labour and spare-parts assessments, depreciation, GST and settlement summaries.
+- Fee bills, report previews and print/PDF workflows.
+- Photo sheets for crash, kept-open and reinspection photographs.
+- RC/DL online-verification record fields and links; verification must be performed and checked by the user.
+- Optional Claude or Gemini document extraction.
+- Browser-local report history, backups and supported local-folder workflows.
+- Editable surveyor letterheads, with blank personal details in the distributed source.
 
-## Quick start
+## Getting started
 
-This is a static HTML application. No build step or package installation is required.
+1. Open the application and select the surveyor profile to edit the letterhead. Enter your own professional details.
+2. Choose the report workflow and complete the required fields.
+3. Optionally configure your own Claude or Gemini API key in API Settings. No API credentials are supplied with this release.
+4. Check extracted fields, assessment calculations, report previews and print layouts against source documents.
+5. Back up records securely and keep real claim files out of this repository.
 
-1. Download or clone this repository.
-2. Open `index.html` in a modern desktop browser.
-3. Configure the Letterhead Settings before generating reports.
-4. Fill in the relevant report sections. Use the OCR controls only if you have configured your own Anthropic API key.
-5. Generate the preview and use the browser print dialog to print or save a PDF.
-6. Export regular JSON/ZIP backups from the application. Keep backups in a secure location.
+## Privacy and API usage
 
-For local development, you can also serve the folder with any static HTTP server, for example:
+This application has no project-operated backend or built-in cloud synchronization. Letterhead settings, report history and other settings may be stored in browser storage. **V40 also persists user-entered Claude and Gemini API keys in localStorage.** This storage is not encrypted by the application. Use only a private browser profile and clear keys through API Settings when no longer needed. Never use a shared maintainer-owned key or commit credentials.
 
-```bash
-python -m http.server 8000
-```
+When AI extraction is invoked, document contents are sent directly from the browser to the selected external provider. Provider charges and terms apply. Obtain appropriate authorization before transmitting insurance, identity or other sensitive documents. Online verification links may open third-party services. Do not assume the software automatically verifies official records.
 
-Then open <http://localhost:8000>.
+Exported backups, local folders and printed outputs may contain confidential personal information. Keep them private. Browser storage can be lost when clearing site data. Moving from an older version or opening the app under a different URL may affect access to previously saved data; export a backup first.
 
-## AI-assisted OCR setup
+See [SECURITY.md](SECURITY.md).
 
-The OCR feature calls the Anthropic API directly from the user's browser. Each user must provide their own Anthropic API key in the application. The key remains only in the page memory while the page is open; it is not written to browser storage, included in backups, or included in the repository.
+## Development and limitations
 
-- Never commit an API key, `.env` file, real claim document, RC, driving licence, policy, invoice or customer record.
-- Use a key you control and monitor its usage and billing.
-- Uploaded document content is transmitted to Anthropic when OCR is run. Do not upload documents unless you are authorised to share them with that service.
-- Verify every extracted field and amount against the source document. OCR can misread text, dates, registration numbers and amounts.
-- Check Anthropic's current API documentation for supported model identifiers and API requirements. The model identifier in the current application source may need updating as Anthropic changes its model catalogue.
+The application uses HTML, CSS and JavaScript. Browser capabilities, optional external services, model availability and print behavior may vary. This project does not provide authentication, encrypted storage, a formal audit trail, or independent validation of legal/regulatory compliance. Full browser integration testing and independently verified calculation test cases remain outstanding.
 
-## Data storage and privacy
-
-This project has no application backend, user accounts, server-side database or built-in cloud synchronisation.
-
-- Report histories, bills and letterhead settings are stored in the browser's `localStorage`.
-- The Anthropic API key is held only in page memory while the page is open; it is not persisted in browser storage.
-- Backups exported by the app can contain sensitive personal, vehicle, policy and claim information. Treat them as confidential records.
-- Browser storage is not encrypted by this application. Anyone with access to the same browser profile may be able to access locally stored records.
-- Clearing browser data can remove locally stored records. Export backups regularly and protect them appropriately.
-- OCR document contents and prompts are sent to Anthropic when the user invokes extraction. Other form data is not intentionally sent to a project-operated server because this project does not operate one.
-
-See [SECURITY.md](SECURITY.md) for security reporting and handling guidance.
-
-## Technology
-
-- HTML, CSS and vanilla JavaScript
-- Anthropic Messages API for optional OCR
-- JSZip (loaded from a CDN) for ZIP backup export/import
-- Google Fonts (loaded remotely)
-
-An internet connection is required for CDN-hosted libraries/fonts and Anthropic OCR. Core form entry and report generation are designed to run in the browser.
-
-## Browser support
-
-Use a current version of Chrome, Edge, Firefox or Safari. Printing and local file access behaviour can vary by browser. A desktop browser is recommended for editing large assessment tables and reviewing A4 print output.
-
-## Known limitations
-
-- No authentication, role management, server-side storage, audit trail or multi-user collaboration.
-- Browser-local records do not automatically sync between devices.
-- The API key is used from the client browser for OCR; this is convenient for a personal tool but is not a substitute for a secure server-side integration in a multi-user hosted product.
-- The application includes starter insurer/garage lists and report conventions that may need adaptation to a user's jurisdiction, insurer and workflow.
-- Calculations and standard clauses must be independently checked against current policy wording, applicable tariff/regulatory requirements and insurer instructions.
-- No formal automated test suite or independent legal/accounting validation is included in this initial release.
-
-## Contributing
-
-Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md), open an issue before large changes, and do not include real personal data or claim documents in issues, pull requests, tests or screenshots.
+The versioned [V40 public source](survey-report-generator-v40-public.html) is retained alongside the main entry point. See [CHANGELOG.md](CHANGELOG.md), [ROADMAP.md](ROADMAP.md) and [CONTRIBUTING.md](CONTRIBUTING.md). Use fictional data in all examples and contributions.
 
 ## Licence
 
-Released under the MIT License. See [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE). Third-party assets and dependencies retain their respective licences.
 
 ## Disclaimer
 
-This project is an administrative productivity tool. It does not provide insurance, legal, engineering or financial advice; determine claim liability; guarantee policy compliance; or certify the accuracy of assessments. The surveyor/user remains responsible for checking source documents, calculations, applicable rules and final reports.
+This is an administrative productivity tool, not insurance, financial, engineering or legal advice. A qualified user is responsible for verifying all source information, calculations, policy terms, applicable requirements and final reports.
