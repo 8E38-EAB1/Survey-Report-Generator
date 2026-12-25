@@ -1,0 +1,14 @@
+# Keep claim data, exports and keys out of the repository
+*.pdf
+*.json
+*.xlsx
+*.docx
+*.zip
+.env*
+private/
+claims/
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

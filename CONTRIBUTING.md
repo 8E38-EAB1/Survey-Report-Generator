@@ -1,38 +1,17 @@
 # Contributing
 
-Thank you for considering a contribution.
+The whole app is `survey-report-generator.html`. Edit it in any text editor and open it in Chrome or Edge to test.
 
-## Before you start
+## Reporting a bug
 
-1. Search existing issues and pull requests to avoid duplicate work.
-2. For a substantial change, open an issue describing the problem and proposed approach first.
-3. Keep changes focused and explain the user-facing impact.
+Open an issue with the steps to repeat it, what you expected, what happened, and your browser version.
 
-## Development workflow
+**Never attach real claim documents, screenshots with customer details, signatures or API keys.** Use made-up data such as `TN01AB1234`.
 
-1. Fork the repository and create a feature branch.
-2. Make changes in `index.html` or supporting documentation.
-3. Run the application locally in a modern browser (`python -m http.server 8000` is sufficient).
-4. Test the affected workflow manually, including generated print output where relevant.
-5. Check the browser console for errors.
-6. Submit a pull request with a clear description and testing notes.
+## Sending a change
 
-## Contribution requirements
-
-- Do not commit API keys, credentials, `.env` files or other secrets.
-- Do not commit real insured/customer information, claim files, vehicle documents, policy schedules, invoices, signatures or identifiable screenshots.
-- Use synthetic test data only.
-- Preserve existing workflows unless the change intentionally modifies them and documents the change.
-- For calculation changes, explain the formula, assumptions and relevant source/rule in the pull request. Include test cases with fictional values.
-- Keep accessibility, mobile usability and print layout in mind.
-- Update the README when features, setup steps, data handling or limitations change.
-
-## Pull request checklist
-
-- [ ] The change has a clear purpose and scope.
-- [ ] I tested the affected workflow in a current browser.
-- [ ] I checked the browser console for errors.
-- [ ] I tested print/PDF output if the change affects reports.
-- [ ] I used only fictional/sample data.
-- [ ] I did not add secrets or personal information.
-- [ ] Documentation is updated where needed.
+1. Fork the repository and create a branch.
+2. Keep the app as one file that works offline, with no build step.
+3. Check that each report type still previews and prints: survey report, assessment sheet, spot survey, valuation, settlement, fee bill and photo sheet.
+4. Check that no personal details, keys or claim data are in your change.
+5. Open a pull request that says what changed and how you tested it.
