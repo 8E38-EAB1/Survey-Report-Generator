@@ -18,6 +18,8 @@ It can also read an RC, driving licence, policy, permit, fitness certificate, es
 
 ## Get started
 
+Try the [live demo](https://8e38-eab1.github.io/Survey-Report-Generator/survey-report-generator.html), or run it offline:
+
 1. Download `survey-report-generator.html`.
 2. Open it in a current version of Chrome or Edge.
 3. Click **Your details** at the bottom left. Enter your name, licence, address and bank details, and add your signature image.
